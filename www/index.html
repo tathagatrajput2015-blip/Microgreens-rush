@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Microgreens Rush — Made by Tiney Greens</title>
+  <style>
+    :root {
+      --bg-dark: #06120c;
+      --bg-mid: #0e281b;
+      --panel-bg: rgba(12, 30, 21, 0.88);
+      --accent: #4ade80;
+      --accent-bright: #86efac;
+      --gold: #facc15;
+      --danger: #f87171;
+      --text: #ecfdf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% 0%, #19452f, var(--bg-dark) 75%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Splash Screen: Made by Tiney Greens */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(74, 222, 128, 0.22), transparent 55%),
+        linear-gradient(160deg, #07160f 0%, #0d261a 55%, #050e0a 100%);
+      transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s ease;
+    }
+
+    #splashScreen.hide {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-card {
+      position: relative;
+      max-width: 460px;
+      width: 100%;
+      padding: 36px 26px;
+      border-radius: 28px;
+      background: rgba(11, 29, 20, 0.85);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.65),
+        inset 0 0 35px rgba(74, 222, 128, 0.08);
+      backdrop-filter: blur(12px);
+      animation: floatIn 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      margin-bottom: 18px;
+    }
+
+    .emblem {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 16px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, rgba(74, 222, 128, 0.25), rgba(20, 83, 45, 0.55));
+      border: 1.5px solid rgba(134, 239, 172, 0.5);
+      box-shadow: 0 0 32px rgba(74, 222, 128, 0.28);
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 24px rgba(74, 222, 128, 0.24); transform: scale(1); }
+      50%      { box-shadow: 0 0 42px rgba(74, 222, 128, 0.45); transform: scale(1.03); }
+    }
+
+    .made-by {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      margin-bottom: 6px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #ffffff, #86efac, #facc15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .splash-sub {
+      margin: 12px 0 24px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: rgba(236, 253, 245, 0.82);
+    }
+
+    .play-cta {
+      width: 100%;
+      padding: 14px 22px;
+      border-radius: 16px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      color: #052012;
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .play-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(34, 197, 94, 0.48);
+    }
+
+    /* Main Game UI */
+    header {
+      width: 100%;
+      max-width: 940px;
+      padding: 12px 16px 6px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+      color: var(--accent);
+    }
+
+    .creator-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.6px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .pill {
+      background: var(--panel-bg);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .game-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 940px;
+      padding: 0 12px 18px;
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      display: block;
+      border-radius: 20px;
+      border: 2px solid rgba(74, 222, 128, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      background: #0d2419;
+      touch-action: none;
+    }
+
+    .toolbar {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    button.ctrl-btn {
+      background: var(--panel-bg);
+      color: var(--text);
+      border: 1px solid rgba(74, 222, 128, 0.32);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button.ctrl-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    button.ctrl-btn.active {
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      color: #052012;
+      border-color: #86efac;
+    }
+
+    .hint {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(236, 253, 245, 0.78);
+    }
+  </style>
+</head>
+<body>
+  <!-- Opening Splash Screen -->
+  <div id="splashScreen" role="dialog" aria-label="Tiney Greens Intro">
+    <div class="splash-card">
+      <div class="badge-pill">🌱 Fresh Harvest Arcade</div>
+      <div class="emblem">🌿</div>
+      <div class="made-by">Made by Tiney Greens</div>
+      <h1 class="brand-title">Microgreens Rush</h1>
+      <p class="splash-sub">
+        कोकोपीट ट्रे में ताज़ा माइक्रोग्रीन्स बोएं, सही नमी और धूप का संतुलन रखें, और सुनहरे समय पर काटकर हाई स्कोर बनाएं।
+      </p>
+      <button id="startGameBtn" class="play-cta">▶ गेम शुरू करें</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="brand-group">
+      <div class="brand">🌱 MICROGREENS RUSH</div>
+      <div class="creator-tag">MADE BY TINEY GREENS</div>
+    </div>
+    <div class="stats">
+      <div class="pill">स्कोर: <span id="scoreVal">0</span></div>
+      <div class="pill">बेस्ट: <span id="bestVal">0</span></div>
+      <div class="pill">कॉम्बो: <span id="comboVal">x1</span></div>
+      <div class="pill">दिन: <span id="dayVal">1</span></div>
+      <div class="pill">समय: <span id="timeVal">60</span>s</div>
+    </div>
+  </header>
+
+  <div class="game-wrap">
+    <canvas id="gameCanvas" width="900" height="560"></canvas>
+
+    <div class="toolbar">
+      <button id="toolSow" class="ctrl-btn active" data-tool="sow">🌾 बीज बोएं (Q)</button>
+      <button id="toolWater" class="ctrl-btn" data-tool="water">💧 मिस्ट पानी (W)</button>
+      <button id="toolSun" class="ctrl-btn" data-tool="sun">☀️ सूर्य प्रकाश (E)</button>
+      <button id="toolHarvest" class="ctrl-btn" data-tool="harvest">✂️ कटाई करें (R)</button>
+      <button id="toggleSound" class="ctrl-btn">🔊 साउंड: ON</button>
+      <button id="restartBtn" class="ctrl-btn">🔄 नया राउंड</button>
+    </div>
+
+    <div class="toolbar" id="seedBar">
+      <button class="ctrl-btn active" data-seed="radish">1. मूली (100)</button>
+      <button class="ctrl-btn" data-seed="sunflower">2. सूरजमुखी (160)</button>
+      <button class="ctrl-btn" data-seed="broccoli">3. ब्रोकली (220)</button>
+      <button class="ctrl-btn" data-seed="cabbage">4. रेड कैबेज (280)</button>
+    </div>
+
+    <div class="hint">
+      ट्रे पर टैप या ड्रैग करें: बीज बोएं → पानी और धूप दें → चमकते गोल्डन बॉर्डर पर फसल काटें!
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const splashScreen = document.getElementById("splashScreen");
+
+    const SEEDS = {
+      radish:    { name: "मूली",        growthSpeed: 0.35, value: 100, stem: "#86efac", leaf: "#22c55e" },
+      sunflower: { name: "सूरजमुखी",  growthSpeed: 0.26, value: 160, stem: "#fde047", leaf: "#4ade80" },
+      broccoli:  { name: "ब्रोकली",    growthSpeed: 0.22, value: 220, stem: "#6ee7b7", leaf: "#10b981" },
+      cabbage:   { name: "रेड कैबेज", growthSpeed: 0.19, value: 280, stem: "#e879f9", leaf: "#c026d3" }
+    };
+
+    let state = {
+      started: false,
+      bestScore: Number(localStorage.getItem("mg_best_tineygreens") || 0),
+      runScore: 0,
+      combo: 1,
+      comboTimer: 0,
+      day: 1,
+      timeLeft: 60,
+      tool: "sow",
+      seedType: "radish",
+      soundOn: true,
+      gameOver: false,
+      trays: [],
+      particles: [],
+      floatingTexts: [],
+      isPointerDown: false
+    };
+
+    let audioCtx = null;
+    function playTone(freq, duration = 0.09, type = "sine", gainVal = 0.08) {
+      if (!state.soundOn) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function initTrays() {
+      const cols = 3, rows = 2;
+      const padX = 52, padY = 50, gapX = 28, gapY = 26;
+      const trayW = (canvas.width - padX * 2 - gapX * (cols - 1)) / cols;
+      const trayH = (canvas.height - padY * 2 - gapY * (rows - 1)) / rows;
+      state.trays = [];
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          state.trays.push({
+            x: padX + c * (trayW + gapX),
+            y: padY + r * (trayH + gapY),
+            w: trayW,
+            h: trayH,
+            seed: null,
+            growth: 0,
+            moisture: 65,
+            sun: 60,
+            mold: 0,
+            ready: false,
+            pulse: Math.random() * Math.PI * 2
+          });
+        }
+      }
+    }
+
+    function startExperience() {
+      if (state.started) return;
+      state.started = true;
+      splashScreen.classList.add("hide");
+      playTone(587.33, 0.14, "triangle", 0.09);
+      setTimeout(() => playTone(880, 0.16, "triangle", 0.08), 90);
+    }
+
+    function resetGame() {
+      state.runScore = 0;
+      state.combo = 1;
+      state.comboTimer = 0;
+      state.day = 1;
+      state.timeLeft = 60;
+      state.gameOver = false;
+      state.particles = [];
+      state.floatingTexts = [];
+      initTrays();
+      syncHud();
+      playTone(523.25, 0.12, "triangle", 0.09);
+    }
+
+    function spawnParticles(x, y, color, count = 14) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const speed = 1.3 + Math.random() * 3.4;
+        state.particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          life: 1,
+          color
+        });
+      }
+    }
+
+    function addFloatingText(x, y, text, color = "#4ade80") {
+      state.floatingTexts.push({ x, y, text, color, life: 1 });
+    }
+
+    function applyToolToTray(tray, px, py) {
+      if (!state.started || state.gameOver) return;
+      const cx = tray.x + tray.w / 2;
+      const cy = tray.y + tray.h / 2;
+
+      if (state.tool === "sow") {
+        if (!tray.seed) {
+          tray.seed = state.seedType;
+          tray.growth = 10;
+          tray.mold = 0;
+          spawnParticles(px, py, "#fde047", 10);
+          addFloatingText(cx, tray.y + 20, `${SEEDS[tray.seed].name} बोई`, "#fde047");
+          playTone(440, 0.07, "sine", 0.06);
+        }
+      } else if (state.tool === "water") {
+        tray.moisture = Math.min(100, tray.moisture + 24);
+        spawnParticles(px, py, "#38bdf8", 8);
+        playTone(620, 0.05, "sine", 0.05);
+      } else if (state.tool === "sun") {
+        tray.sun = Math.min(100, tray.sun + 26);
+        spawnParticles(px, py, "#facc15", 8);
+        playTone(740, 0.05, "triangle", 0.05);
+      } else if (state.tool === "harvest") {
+        if (tray.mold >= 75) {
+          tray.seed = null;
+          tray.growth = 0;
+          tray.mold = 0;
+          tray.ready = false;
+          addFloatingText(cx, cy, "ट्रे साफ!", "#cbd5e1");
+          playTone(260, 0.08, "sawtooth", 0.05);
+        } else if (tray.ready && tray.seed) {
+          const info = SEEDS[tray.seed];
+          const qualityBonus = tray.moisture > 35 && tray.sun > 35 ? 1.25 : 1.0;
+          const pts = Math.round(info.value * state.combo * qualityBonus);
+          state.runScore += pts;
+          state.combo = Math.min(8, state.combo + 1);
+          state.comboTimer = 4.5;
+
+          if (state.runScore > state.bestScore) {
+            state.bestScore = state.runScore;
+            localStorage.setItem("mg_best_tineygreens", state.bestScore);
+          }
+
+          spawnParticles(cx, cy, info.leaf, 20);
+          addFloatingText(cx, cy - 10, `+${pts}`, "#4ade80");
+          playTone(880, 0.11, "triangle", 0.09);
+
+          tray.seed = null;
+          tray.growth = 0;
+          tray.mold = 0;
+          tray.ready = false;
+        }
+      }
+      syncHud();
+    }
+
+    function getCanvasCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
+      };
+    }
+
+    function handlePointer(e) {
+      const { x, y } = getCanvasCoords(e);
+      for (const tray of state.trays) {
+        if (x >= tray.x && x <= tray.x + tray.w && y >= tray.y && y <= tray.y + tray.h) {
+          applyToolToTray(tray, x, y);
+          break;
+        }
+      }
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      state.isPointerDown = true;
+      handlePointer(e);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!state.isPointerDown) return;
+      if (state.tool === "water" || state.tool === "sun") handlePointer(e);
+    });
+    window.addEventListener("pointerup", () => { state.isPointerDown = false; });
+
+    function update(dt) {
+      if (!state.started || state.gameOver) return;
+
+      state.timeLeft = Math.max(0, state.timeLeft - dt);
+      state.day = Math.floor((60 - state.timeLeft) / 12) + 1;
+
+      if (state.comboTimer > 0) {
+        state.comboTimer -= dt;
+        if (state.comboTimer <= 0) state.combo = 1;
+      }
+
+      if (state.timeLeft <= 0) {
+        state.gameOver = true;
+        playTone(330, 0.25, "sine", 0.09);
+        syncHud();
+        return;
+      }
+
+      for (const tray of state.trays) {
+        tray.moisture = Math.max(0, tray.moisture - 3.1 * dt);
+        tray.sun = Math.max(0, tray.sun - 2.5 * dt);
+
+        if (tray.seed) {
+          const healthyEnv = tray.moisture > 22 && tray.sun > 20;
+          if (tray.moisture > 88 && tray.sun < 30) {
+            tray.mold = Math.min(100, tray.mold + 14 * dt);
+          } else {
+            tray.mold = Math.max(0, tray.mold - 6 * dt);
+          }
+
+          if (tray.mold < 75 && healthyEnv && !tray.ready) {
+            const sp = SEEDS[tray.seed].growthSpeed * (1 + (state.day - 1) * 0.08);
+            tray.growth = Math.min(100, tray.growth + sp * 28 * dt);
+            if (tray.growth >= 100) {
+              tray.ready = true;
+              playTone(698.46, 0.08, "sine", 0.05);
+            }
+          }
+        }
+        tray.pulse += dt * 4;
+      }
+
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.life -= dt * 1.8;
+        if (p.life <= 0) state.particles.splice(i, 1);
+      }
+
+      for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+        const ft = state.floatingTexts[i];
+        ft.y -= 28 * dt;
+        ft.life -= dt * 1.25;
+        if (ft.life <= 0) state.floatingTexts.splice(i, 1);
+      }
+
+      syncHud();
+    }
+
+    function drawTray(tray) {
+      ctx.save();
+
+      // Tray body with subtle depth
+      const trayGrad = ctx.createLinearGradient(tray.x, tray.y, tray.x, tray.y + tray.h);
+      trayGrad.addColorStop(0, "#352318");
+      trayGrad.addColorStop(1, "#21140d");
+
+      ctx.fillStyle = trayGrad;
+      ctx.strokeStyle = tray.ready
+        ? `rgba(250, 204, 21, ${0.6 + 0.4 * Math.sin(tray.pulse)})`
+        : "rgba(134, 239, 172, 0.2)";
+      ctx.lineWidth = tray.ready ? 3.5 : 1.5;
+      ctx.beginPath();
+      ctx.roundRect(tray.x, tray.y, tray.w, tray.h, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      // Cocopeat bed
+      ctx.fillStyle = "#472d1c";
+      ctx.beginPath();
+      ctx.roundRect(tray.x + 8, tray.y + 8, tray.w - 16, tray.h - 16, 12);
+      ctx.fill();
+
+      // Microgreens shoots
+      if (tray.seed) {
+        const info = SEEDS[tray.seed];
+        const plantH = (tray.growth / 100) * 54;
+        const count = 14;
+        for (let i = 0; i < count; i++) {
+          const frac = (i + 0.5) / count;
+          const bx = tray.x + 18 + frac * (tray.w - 36);
+          const by = tray.y + tray.h - 30;
+          const sway = Math.sin(tray.pulse + i * 0.7) * 3.2;
+
+          ctx.strokeStyle = tray.mold >= 75 ? "#9ca3af" : info.stem;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + sway, by - plantH);
+          ctx.stroke();
+
+          if (tray.growth > 18) {
+            const leafScale = Math.min(1, tray.growth / 65);
+            ctx.fillStyle = tray.mold >= 75 ? "#6b7280" : info.leaf;
+            ctx.beginPath();
+            ctx.ellipse(bx + sway - 3.5 * leafScale, by - plantH, 5.5 * leafScale, 2.8 * leafScale, -0.35, 0, Math.PI * 2);
+            ctx.ellipse(bx + sway + 3.5 * leafScale, by - plantH, 5.5 * leafScale, 2.8 * leafScale, 0.35, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // Moisture & Sun bars
+      const barW = (tray.w - 32) / 2;
+      ctx.fillStyle = "rgba(0,0,0,0.48)";
+      ctx.fillRect(tray.x + 14, tray.y + tray.h - 20, barW, 6.5);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(tray.x + 14, tray.y + tray.h - 20, barW * (tray.moisture / 100), 6.5);
+
+      ctx.fillStyle = "rgba(0,0,0,0.48)";
+      ctx.fillRect(tray.x + 18 + barW, tray.y + tray.h - 20, barW, 6.5);
+      ctx.fillStyle = "#facc15";
+      ctx.fillRect(tray.x + 18 + barW, tray.y + tray.h - 20, barW * (tray.sun / 100), 6.5);
+
+      // Top label
+      ctx.font = "700 12.5px system-ui, sans-serif";
+  
